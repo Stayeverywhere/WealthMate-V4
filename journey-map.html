@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>富伴 WealthMate｜研究员旅程地图</title>
+<style>
+  :root{
+    --stage:#7cb342;
+    --role:#f4a988;
+    --row:#4a90d9;
+    --cell:#d9d9d9;
+    --line:#e8e8e8;
+    --ink:#333;
+    --muted:#6b7280;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font:14px/1.6 "Segoe UI","Microsoft YaHei UI","PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);
+    background:#fff;
+    padding:28px 32px 40px;
+  }
+  h1{font-size:20px;margin-bottom:4px}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:22px}
+
+  .map{
+    display:grid;
+    grid-template-columns:132px repeat(5,1fr);
+    gap:10px;
+    min-width:1180px;
+  }
+  .scroll{overflow-x:auto}
+
+  /* 顶部阶段箭头 */
+  .stage-row{grid-column:2/-1;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  .stage{
+    position:relative;
+    background:var(--stage);
+    color:#fff;
+    text-align:center;
+    padding:11px 22px 11px 14px;
+    font-size:15px;
+    clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%,10px 50%);
+  }
+  .stage:first-child{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%)}
+
+  /* 左侧行标签 */
+  .label{display:flex;flex-direction:column;justify-content:flex-start;padding-top:2px}
+  .label .box{
+    display:flex;align-items:center;gap:8px;
+    padding:10px 12px;font-size:14px;font-weight:600;
+  }
+  .label .box.role{background:var(--role)}
+  .label .box.row{background:var(--row);color:#fff}
+  .label .cap{color:#d93025;font-size:13px;margin-top:8px}
+  .label .avatar{width:20px;height:20px;flex:none}
+  .label .avatar svg{width:100%;height:100%;fill:#4b3f72}
+
+  /* 内容格 */
+  .cell{background:var(--cell);padding:12px 14px;font-size:13.5px;line-height:1.75;min-height:76px}
+  .cell.span{grid-column:2/-1}
+  .cell.quote{font-style:normal}
+  .cell ul{list-style:none}
+  .cell li::before{content:"·";margin-right:6px;color:#555}
+
+  .divider{grid-column:1/-1;height:0;border-top:2px solid #d93025;margin:14px 0 6px}
+
+  /* 情绪曲线 */
+  .emotion{grid-column:1/-1;padding:18px 0 6px}
+  .emotion-inner{display:grid;grid-template-columns:132px 1fr;gap:10px;align-items:start}
+  .axis{position:relative;height:190px;margin-left:6px}
+  .grid-line{position:absolute;left:0;right:0;height:0;border-top:1px solid var(--line)}
+  .grid-line span{position:absolute;left:-58px;top:-8px;font-size:11.5px;color:var(--muted);width:52px;text-align:right}
+  .curve{position:absolute;inset:0}
+  .curve svg{width:100%;height:100%;overflow:visible}
+  .dot{
+    position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;
+    border-radius:50%;background:#f5c542;display:grid;place-items:center;font-size:13px;
+    box-shadow:0 1px 3px rgba(0,0,0,.18);
+  }
+  .legend{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);padding-top:78px}
+  .legend i{width:12px;height:12px;border:1.5px solid #b9a5e8;border-radius:50%;display:inline-block}
+  .vlabel{writing-mode:vertical-rl;font-size:11.5px;color:var(--muted);align-self:center;margin-left:-2px}
+</style>
+</head>
+<body>
+
+<h1>富伴 WealthMate｜研究员用户旅程地图</h1>
+<p class="sub">基金组 · 因子组 · 交易组三组协作的完整业务链路（对应系统真实页面与交接节点）</p>
+
+<div class="scroll">
+<div class="map">
+
+  <!-- 阶段 -->
+  <div class="stage-row">
+    <div class="stage">熟悉环境</div>
+    <div class="stage">基金研究</div>
+    <div class="stage">因子配权</div>
+    <div class="stage">回测上架</div>
+    <div class="stage">跟踪复盘</div>
+  </div>
+
+  <!-- 角色 + 目标 -->
+  <div class="label">
+    <div class="box role">
+      <span class="avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1z"/></svg></span>
+      研究员
+    </div>
+    <div class="cap">Customer Experience</div>
+  </div>
+  <div class="cell span">作为研究员，希望通过本地冻结的基金净值与因子库完成选基、配权与验证，并把成果经交易组审核上架，形成可跟踪、可复盘的完整投研闭环。</div>
+
+  <div class="divider"></div>
+
+  <!-- 触点 -->
+  <div class="label"><div class="box row">TouchPoints</div></div>
+  <div class="cell"><ul>
+    <li>首页与一级导航</li>
+    <li>基金研究 · 模拟组合</li>
+    <li>研究社区（讨论与提问）</li>
+    <li>文件交接 · 导入导出</li>
+  </ul></div>
+  <div class="cell"><ul>
+    <li>因子查询（因子树与数值）</li>
+    <li>基础因子维护 · 计算记录</li>
+    <li>衍生/风格因子管理</li>
+    <li>多因子分析（IC 与相关性）</li>
+  </ul></div>
+  <div class="cell"><ul>
+    <li>研究组合分析 · 预览配权</li>
+    <li>提交运营 · 下载因子方案</li>
+    <li>投研交接 · 生成策略草稿</li>
+    <li>区间回测</li>
+  </ul></div>
+  <div class="cell"><ul>
+    <li>组合产品管理 · 审核上架</li>
+    <li>启用策略并提交审核</li>
+    <li>导出运营回执</li>
+    <li>投顾组合 · 模拟申购</li>
+  </ul></div>
+  <div class="cell"><ul>
+    <li>研究成果跟踪</li>
+    <li>AI 问答（因子含义速查）</li>
+    <li>最近浏览 · 我的研究</li>
+    <li>数据导出（CSV）</li>
+  </ul></div>
+
+  <!-- 想法与感受 -->
+  <div class="label"><div class="box row">Thinking&amp;Feeling</div></div>
+  <div class="cell quote">"这些数据是本地冻结的吗？"<br>"我能查到哪些因子可用？"<br>"社区里别人怎么解读评分？"</div>
+  <div class="cell quote">"动量和稳健到底怎么选？"<br>"复合评分是怎么算出来的？"<br>"我怎样才能配出合理的权重？"</div>
+  <div class="cell quote">"这个配权方案真的有意义吗？"<br>"回测结果能代表实盘吗？"<br>"我要把方案交给交易组。"</div>
+  <div class="cell quote">"希望审核能顺利通过。"<br>"上架后的表现要对得起研究。"<br>"回执要发回另外两组。"</div>
+  <div class="cell quote">"我通过完整链路验证了思路。"<br>"下次可以更快找到合适因子。"<br>"研究成果得到了跟踪与沉淀。"</div>
+
+  <!-- 情绪曲线 -->
+  <div class="emotion">
+    <div class="emotion-inner">
+      <div class="legend"><i></i>研究员</div>
+      <div class="axis">
+        <div class="grid-line" style="top:14px"><span>Excited</span></div>
+        <div class="grid-line" style="top:56px"><span>Happy</span></div>
+        <div class="grid-line" style="top:98px"><span>Neutral</span></div>
+        <div class="grid-line" style="top:140px"><span>Unhappy</span></div>
+        <div class="grid-line" style="top:182px"><span>Angry</span></div>
+
+        <div class="curve">
+          <svg viewBox="0 0 1000 190" preserveAspectRatio="none">
+            <path d="M100 98 C 200 120, 300 150, 400 148 S 560 70, 600 56 S 700 92, 800 104 S 920 30, 1000 14"
+                  fill="none" stroke="#b9a5e8" stroke-width="2.5"/>
+          </svg>
+          <div class="dot" style="left:10%;top:98px">😐</div>
+          <div class="dot" style="left:40%;top:148px">🙁</div>
+          <div class="dot" style="left:60%;top:56px">🙂</div>
+          <div class="dot" style="left:80%;top:104px">😐</div>
+          <div class="dot" style="left:99%;top:14px">😄</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 改进建议 -->
+  <div class="label">
+    <div class="cap" style="margin-top:0">Recommendations</div>
+    <div class="box row" style="margin-top:8px">Ideas for<br>Improvement</div>
+  </div>
+  <div class="cell"><ul>
+    <li>首页增加数据来源与冻结日期说明</li>
+    <li>因子库提供「适用场景」标签</li>
+    <li>社区帖子按分类与基金双维度筛选</li>
+  </ul></div>
+  <div class="cell"><ul>
+    <li>复合评分给出计算过程示例</li>
+    <li>因子树支持按分类快速定位</li>
+    <li>基础因子维护展示最近重算结果</li>
+  </ul></div>
+  <div class="cell"><ul>
+    <li>预览配权时显示成分完整性提示</li>
+    <li>权重不足 100% 时给出明确提醒</li>
+    <li>方案交接前自动生成差异摘要</li>
+  </ul></div>
+  <div class="cell"><ul>
+    <li>审核页并排展示回测关键指标</li>
+    <li>上架状态变更自动通知另外两组</li>
+    <li>回执导出附带校验摘要</li>
+  </ul></div>
+  <div class="cell"><ul>
+    <li>跟踪页支持收益与回撤对比视图</li>
+    <li>AI 问答接入本地模型离线可用</li>
+    <li>研究结论可一键沉淀为社区帖子</li>
+  </ul></div>
+
+</div>
+</div>
+
+</body>
+</html>

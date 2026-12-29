@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>富伴 WealthMate｜页面流程图</title>
+<style>
+  :root{
+    --ink:#222;
+    --muted:#666;
+    --frame:#333;
+    --box:#fff;
+    --fill:#f4f4f4;
+    --accent:#7a52d6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font:13px/1.55 "Segoe UI","Microsoft YaHei UI","PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);background:#fff;padding:26px 30px 46px;
+  }
+  h1{font-size:19px;margin-bottom:4px}
+  .sub{color:var(--muted);font-size:12.5px;margin-bottom:8px}
+  .legend{display:flex;gap:18px;font-size:12px;color:var(--muted);margin-bottom:20px;flex-wrap:wrap}
+  .legend b{color:var(--accent);font-weight:600}
+
+  /* 画布：按行分组的流程带 */
+  .band{
+    display:flex;align-items:flex-start;gap:0;
+    padding:18px 0 6px;border-top:1px dashed #ddd;margin-top:14px;
+  }
+  .band:first-of-type{border-top:0;margin-top:0}
+  .band-title{
+    flex:none;width:118px;padding-top:6px;font-size:12.5px;font-weight:600;color:var(--accent);
+  }
+  .band-title small{display:block;color:var(--muted);font-weight:400;margin-top:3px}
+  .flow{display:flex;align-items:flex-start;gap:0;flex-wrap:nowrap}
+
+  /* 手机屏 */
+  .screen{
+    flex:none;width:212px;border:1.5px solid var(--frame);border-radius:10px;
+    background:var(--box);padding:0;overflow:hidden;
+  }
+  .statusbar{
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:10px;color:#444;padding:4px 8px 2px;
+  }
+  .statusbar .dots{letter-spacing:1px}
+  .screen-body{padding:10px 10px 12px;display:flex;flex-direction:column;gap:7px;min-height:196px}
+
+  .blk{border:1px solid #999;background:var(--fill);padding:6px 8px;font-size:11.5px;line-height:1.5}
+  .blk.plain{background:#fff}
+  .blk.accent{border-color:var(--accent);color:var(--accent);background:#fff}
+  .blk.center{text-align:center}
+  .blk .t{font-weight:600;font-size:11.5px;display:block;margin-bottom:2px}
+  .row2{display:flex;gap:6px}
+  .row2>.blk{flex:1}
+  .nav{display:flex;gap:5px;margin-top:auto;padding-top:6px}
+  .nav span{flex:1;border:1px solid #bbb;text-align:center;font-size:10.5px;padding:4px 2px;color:#444}
+  .nav span.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+
+  .cap{width:212px;text-align:center;font-size:12px;padding-top:8px;color:var(--ink)}
+  .col{display:flex;flex-direction:column;align-items:center}
+
+  /* 箭头 */
+  .arrow{
+    flex:none;align-self:center;width:46px;height:1.5px;background:#555;position:relative;margin:0 2px;
+  }
+  .arrow::after{
+    content:"";position:absolute;right:-1px;top:-4px;
+    border-left:8px solid #555;border-top:5px solid transparent;border-bottom:5px solid transparent;
+  }
+  .arrow.down{width:1.5px;height:34px;margin:6px auto}
+  .arrow.down::after{right:auto;left:-4px;top:auto;bottom:-1px;
+    border-top:8px solid #555;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:0}
+  .arrow-label{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:10.5px;color:var(--muted);white-space:nowrap}
+
+  .branch{display:flex;flex-direction:column;gap:14px;justify-content:center}
+</style>
+</head>
+<body>
+
+<h1>富伴 WealthMate｜页面流程图</h1>
+<p class="sub">因子管理子系统页面结构与三组交接流程（线框示意，对应系统真实页面与操作节点）</p>
+<div class="legend">
+  <span><b>紫色边框</b> = 当前环节主操作</span>
+  <span>灰底 = 数据展示区</span>
+  <span>底部标签 = 页面内二级导航</span>
+  <span>箭头 = 页面跳转 / 交接动作</span>
+</div>
+
+<!-- ── 第一带：登录与因子查询 ── -->
+<div class="band">
+  <div class="band-title">统一入口<small>网关 5197</small></div>
+  <div class="flow">
+
+    <div class="col">
+      <div class="screen">
+        <div class="statusbar"><span>9:41</span><span class="dots">▪▪▪ ⌁ ▮</span></div>
+        <div class="screen-body">
+          <div class="blk center">富伴 WealthMate</div>
+          <div class="blk plain">账号：research</div>
+          <div class="blk plain">密码：••••••</div>
+          <div class="blk accent center">登录</div>
+        </div>
+      </div>
+      <div class="cap">登录页</div>
+    </div>
+
+    <div class="arrow"><span class="arrow-label">统一鉴权</span></div>
+
+    <div class="col">
+      <div class="screen">
+        <div class="statusbar"><span>9:41</span><span class="dots">▪▪▪ ⌁ ▮</span></div>
+        <div class="screen-body">
+          <div class="blk center">富伴WealthMate · 因子管理</div>
+          <div class="blk plain">基金选择：华夏成长混合</div>
+          <div class="blk plain">因子选择：近252期收益</div>
+          <div class="blk plain">日期区间：2025-01 → 2025-12</div>
+          <div class="row2">
+            <div class="blk center">重置</div>
+            <div class="blk accent center">查询</div>
+          </div>
+          <div class="nav">
+            <span class="on">因子查询</span><span>基础因子维护</span><span>衍生因子管理</span>
+          </div>
+        </div>
+      </div>
+      <div class="cap">因子查询页（筛选区）</div>
+    </div>
+
+    <div class="arrow"><span class="arrow-label">选因子</span></div>
+
+    <div class="col">
+      <div class="screen">
+        <div class="statusbar"><span>9:41</span><span class="dots">▪▪▪ ⌁ ▮</span></div>
+        <div class="screen-body">
+          <div class="blk plain">因子树（默认展开）</div>
+          <div class="blk plain">基础因子库 › 区间收益 › 近252期收益</div>
+          <div class="blk accent">衍生因子库 › 复合评分</div>
+          <div class="blk plain">　└ 动量评分 / 稳健评分</div>
+          <div class="blk plain">风格因子库 › 均衡风格评分</div>
+          <div class="nav">
+            <span class="on">因子查询</span><span>多因子分析</span><span>研究组合分析</span>
+          </div>
+        </div>
+      </div>
+      <div class="cap">因子树（分类可点击展开）</div>
+    </div>
+
+    <div class="arrow"><span class="arrow-label">查看数值</span></div>
+
+    <div class="col">
+      <div class="screen">
+        <div class="statusbar"><span>9:41</span><span class="dots">▪▪▪ ⌁ ▮</span></div>
+        <div class="screen-body">
+          <div class="blk" style="height:52px">净值因子曲线（ECharts 多基金对比）</div>
+          <div class="blk plain">日期 / 基金代码 / 基金名称 / 因子数值</div>
+          <div class="blk plain">共 246 条 · 分页 10/20/50</div>
+          <div class="blk accent center">导出数据（列与区间可选）</div>
+          <div class="nav"><span class="on">因子查询</span><span>基础因子维护</span></div>
+        </div>
+      </div>
+      <div class="cap">因子数值结果区</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── 第二带：因子维护与分析 ── -->
+<div class="band">
+  <div class="band-title">因子维护<small>研究员权限</small></div>
+  <div class="flow">
+
+    <div class="col">
+      <div class="screen">
+        <div class="statusbar"><span>9:41</span><span class="dots">▪▪▪ ⌁ ▮</span></div>
+        <div class="screen-body">
+          <div class="blk center">基础因子管理</div>
+          <div class="nav" style="margin-top:0;padding-top:0">
+            <span class="on">基础因子</span><span>计算记录</span>
+          </div>
+          <div class="blk plain">编码 / 名称 / 状态 / 数据日期</div>
+          <div class="blk plain">RET_252 · 可用 · 2025-12-16</div>
+          <div class="blk accent center">新增基础因子</div>
+          <div class="nav"><span>因子查询</span><span class="on">基础因子维护</span></div>
+        </div>
+      </div>
+      <div class="cap">基础因子管理页</div>
+    </div>
+
+    <div class="arrow"><span class="arrow-label">重算</span></div>
+
+    <div class="col">
+      <div class="screen">
+        <div class="statusbar"><span>9:41</span><span class="dots">▪▪▪ ⌁ ▮</span></div>
+        <div class="screen-body">
+          <div class="blk center">计算记录与重算</div>
+          <div class="blk plain">导入净值时自动重算受影响基金</div>
+          <div class="blk accent center">重算净值因子</div>
+          <div class="blk plain">批次 / 因子编码 / 值数量 / 最新日</div>
+          <div class="nav"><span class="on">基础因子</span><span>计算记录</span></div>
+        </div>
+      </div>
+      <div class="cap">计算记录标签页</div>
+    </div>
+
+    <div class="arrow"><span class="arrow-label">组合</span></div>
+
+    <div class="col">
+      <div class="screen">
+        <div class="statusbar"><span>9:41</span><span class="dots">▪▪▪ ⌁ ▮</span></div>
+        <div class="screen-body">
+          <div class="blk center">衍生因子管理</div>
+          <div class="blk plain">名称 / 公式 / 状态</div>
+          <div class="blk plain">动量评分 = clip(50+2×RET_63)</div>
+          <div class="blk accent center">创建衍生因子</div>
+          <div class="blk plain">权重组合预览（和须为 100%）</div>
+          <div class="nav"><span>基础因子维护</span><span class="on">衍生因子管理</span></div>
+        </div>
+      </div>
+      <div class="cap">衍生因子管理页</div>
+    </div>
+
+    <div class="arrow"><span class="arrow-label">分析</span></div>
+
+    <div class="col">
+      <div class="screen">
+        <div class="statusbar"><span>9:41</span><span class="dots">▪▪▪ ⌁ ▮</span></div>
+        <div class="screen-body">
+          <div class="blk center">多因子分析</div>
+          <div class="blk plain">有效因子数 / 平均 IC / 超额收益</div>
+          <div class="blk" style="height:40px">IC 时序与分层净值曲线</div>
+          <div class="blk plain">因子相关性热力图</div>
+          <div class="blk accent center">运行回测 · 保存建模池</div>
+          <div class="nav"><span>衍生因子管理</span><span class="on">多因子分析</span></div>
+        </div>
+      </div>
+      <div class="cap">多因子分析页</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── 第三带：三组交接闭环 ── -->
+<div class="band">
+  <div class="band-title">三组交接<small>文件 .json 流转</small></div>
+  <div class="flow">
+
+    <div class="col">
+      <div class="screen">
+        <div class="statusbar"><span>9:41</span><span class="dots">▪▪▪ ⌁ ▮</span></div>
+        <div class="screen-body">
+          <div class="blk accent center">基金组 · 研究组合</div>
+          <div class="blk plain">选择 ≥4 只有净值记录的基金</div>
+          <div class="blk plain">权重合计须为 100%</div>
+          <div class="blk center">提交因子分析</div>
+          <div class="blk accent center">下载研究文件</div>
+          <div class="nav"><span class="on">模拟组合</span><span>研究交接</span></div>
+        </div>
+      </div>
+      <div class="cap">① 基金组产出研究组合</div>
+    </div>
+
+    <div class="arrow"><span class="arrow-label">.json</span></div>
+
+    <div class="col">
+      <div class="screen">
+        <div class="statusbar"><span>9:41</span><span class="dots">▪▪▪ ⌁ ▮</span></div>
+        <div class="screen-body">
+          <div class="blk accent center">因子组 · 研究组合分析</div>
+          <div class="blk plain">导入研究文件 → 选中组合</div>
+          <div class="blk plain">评分模型：均衡风格评分</div>
+          <div class="blk plain">观测日：留空</div>
+          <div class="row2">
+            <div class="blk center">预览配权</div>
+            <div class="blk accent center">提交运营</div>
+          </div>
+          <div class="blk accent center">下载因子方案</div>
+        </div>
+      </div>
+      <div class="cap">② 因子组产出配权方案</div>
+    </div>
+
+    <div class="arrow"><span class="arrow-label">.json</span></div>
+
+    <div class="col">
+      <div class="screen">
+        <div class="statusbar"><span>9:41</span><span class="dots">▪▪▪ ⌁ ▮</span></div>
+        <div class="screen-body">
+          <div class="blk accent center">交易组 · 投研交接</div>
+          <div class="blk plain">导入配权方案</div>
+          <div class="blk center">生成策略草稿</div>
+          <div class="blk center">运行区间回测</div>
+          <div class="blk accent center">启用策略并提交产品审核</div>
+          <div class="nav"><span class="on">投研交接</span><span>文件交接</span></div>
+        </div>
+      </div>
+      <div class="cap">③ 交易组回测与提交</div>
+    </div>
+
+    <div class="arrow"><span class="arrow-label">审核</span></div>
+
+    <div class="col">
+      <div class="screen">
+        <div class="statusbar"><span>9:41</span><span class="dots">▪▪▪ ⌁ ▮</span></div>
+        <div class="screen-body">
+          <div class="blk accent center">组合产品管理</div>
+          <div class="blk plain">核对回测指标与产品名称</div>
+          <div class="blk plain">填写审核意见</div>
+          <div class="blk accent center">通过并上架</div>
+          <div class="blk plain">client 账号可在投顾组合模拟申购</div>
+          <div class="nav"><span class="on">审核/上架管理</span></div>
+        </div>
+      </div>
+      <div class="cap">④ 审核通过并上架</div>
+    </div>
+
+    <div class="arrow"><span class="arrow-label">回执</span></div>
+
+    <div class="col">
+      <div class="screen">
+        <div class="statusbar"><span>9:41</span><span class="dots">▪▪▪ ⌁ ▮</span></div>
+        <div class="screen-body">
+          <div class="blk accent center">文件交接 · 导出回执</div>
+          <div class="blk plain">发给基金组与因子组</div>
+          <div class="blk center">研究成果跟踪（显示已上架）</div>
+          <div class="blk center">研究组合分析（同步状态）</div>
+          <div class="blk plain">进度不自动同步，需重新导出</div>
+          <div class="nav"><span class="on">文件交接</span><span>研究成果跟踪</span></div>
+        </div>
+      </div>
+      <div class="cap">⑤ 回执回传闭环</div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
