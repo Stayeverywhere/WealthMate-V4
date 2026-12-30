@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>富伴 WealthMate｜项目总体概述</title>
+<style>
+  :root{
+    --purple:#5534b0;
+    --purple-l:#7a52d6;
+    --purple-d:#3c2482;
+    --ink:#182135;
+    --muted:#5b6478;
+    --line:rgba(255,255,255,.16);
+    --gold:#d69643;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font:16px/1.6 "Segoe UI","Microsoft YaHei UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:#20223a;display:grid;place-items:center;min-height:100vh;padding:24px;
+  }
+  /* 3:4 竖版海报：1200 × 1600 */
+  .poster{
+    position:relative;width:1200px;height:1600px;overflow:hidden;
+    background:
+      radial-gradient(1200px 700px at 78% -8%, rgba(122,82,214,.55) 0%, rgba(122,82,214,0) 60%),
+      radial-gradient(900px 620px at 8% 104%, rgba(60,36,130,.62) 0%, rgba(60,36,130,0) 62%),
+      linear-gradient(168deg,#2a1a5e 0%,#4a2ca8 48%,#301c6e 100%);
+    color:#fff;padding:88px 76px 72px;
+    display:flex;flex-direction:column;
+  }
+  /* 背景装饰：斜纹呼应主题图标 */
+  .deco{position:absolute;inset:0;pointer-events:none;opacity:.13}
+  .deco i{position:absolute;display:block;background:#fff;transform:skewX(-22deg)}
+  .deco i:nth-child(1){width:190px;height:560px;top:-120px;right:120px}
+  .deco i:nth-child(2){width:120px;height:420px;top:-60px;right:330px;opacity:.6}
+  .deco i:nth-child(3){width:260px;height:120px;bottom:-40px;left:-60px;transform:skewX(-22deg) rotate(8deg)}
+
+  /* 头部 */
+  .head{position:relative;display:flex;align-items:flex-start;gap:22px}
+  .mark{width:84px;height:84px;flex:none;filter:drop-shadow(0 4px 14px rgba(0,0,0,.3))}
+  .headtext{flex:1}
+  .eyebrow{font-size:19px;letter-spacing:.22em;color:rgba(255,255,255,.62);font-weight:600}
+  h1{font-size:62px;line-height:1.14;letter-spacing:-.015em;margin-top:10px;font-weight:700}
+  h1 small{display:block;font-size:30px;font-weight:400;color:rgba(255,255,255,.8);margin-top:12px;letter-spacing:0}
+  .rule{width:88px;height:5px;background:var(--gold);border-radius:3px;margin:30px 0 0}
+  .lead{margin-top:26px;font-size:23px;line-height:1.72;color:rgba(255,255,255,.9);max-width:62ch}
+  .lead b{color:#fff;font-weight:600}
+
+  /* 三组协作流 */
+  .flow{margin-top:64px;display:flex;align-items:stretch;gap:0}
+  .step{
+    flex:1;background:rgba(255,255,255,.09);border:1px solid var(--line);
+    border-radius:16px;padding:34px 22px;text-align:center;backdrop-filter:blur(4px);
+  }
+  .step b{display:block;font-size:28px;margin-bottom:14px}
+  .step span{display:block;font-size:19px;line-height:1.7;color:rgba(255,255,255,.74)}
+  .step em{display:block;font-style:normal;font-size:16px;color:rgba(255,255,255,.52);margin-top:14px}
+  .arrow{flex:none;width:48px;display:grid;place-items:center;color:rgba(255,255,255,.42);font-size:28px}
+
+  /* 数据指标 */
+  .stats{margin-top:64px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .stat{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:16px;padding:40px 18px;text-align:center}
+  .stat b{display:block;font-size:56px;line-height:1.05;font-weight:700;letter-spacing:-.02em}
+  .stat span{display:block;font-size:18px;color:rgba(255,255,255,.68);margin-top:14px;line-height:1.5}
+
+  /* 亮点三栏 */
+  .points{margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .point{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:16px;padding:34px 26px}
+  .point h3{font-size:24px;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+  .point h3 i{width:10px;height:10px;border-radius:50%;background:var(--gold);display:inline-block;flex:none}
+  .point p{font-size:19px;line-height:1.85;color:rgba(255,255,255,.78)}
+  .point code{font-family:Consolas,monospace;font-size:17px;background:rgba(255,255,255,.13);padding:2px 8px;border-radius:5px}
+
+  /* 页脚 */
+  .foot{margin-top:auto;padding-top:52px;display:flex;justify-content:space-between;align-items:flex-end;
+    border-top:1px solid var(--line);font-size:19px;color:rgba(255,255,255,.6)}
+  .foot .stack{text-align:right;line-height:1.75}
+  .tagline{font-size:21px;color:rgba(255,255,255,.84);font-weight:600}
+
+  @media print{
+    body{background:#fff;padding:0}
+    .poster{width:100%;height:auto;aspect-ratio:3/4}
+  }
+</style>
+</head>
+<body>
+
+<div class="poster">
+  <div class="deco" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <div class="head">
+    <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+      <path d="M2 28 14 7h8L10 28z" fill="#b9a5e8"/>
+      <path d="M13 33 28 7h9L22 33z" fill="#fff"/>
+      <path d="m27 33 6-10 5 10Z" fill="#d69643"/>
+    </svg>
+    <div class="headtext">
+      <div class="eyebrow">WEALTHMATE V4 · 联合交付版</div>
+      <h1>富伴 WealthMate<small>基金因子投研协作平台</small></h1>
+      <div class="rule"></div>
+    </div>
+  </div>
+
+  <p class="lead">
+    打通<b>「研究 → 配权 → 回测 → 上架 → 跟踪」</b>完整投研闭环，
+    基金组 · 因子组 · 交易组三组协同，结构化文件交接，
+    本地部署<b>离线可用</b>，数据冻结保证结果可复现。
+  </p>
+
+  <div class="flow">
+    <div class="step"><b>基金组</b><span>选基研究<br>模拟组合 · 研究社区</span><em>research / admin</em></div>
+    <div class="arrow">›</div>
+    <div class="step"><b>因子组</b><span>计算配权<br>因子树 · 多因子分析</span><em>research</em></div>
+    <div class="arrow">›</div>
+    <div class="step"><b>交易组</b><span>回测上架<br>投研交接 · 审核</span><em>trader / admin / client</em></div>
+    <div class="arrow">›</div>
+    <div class="step"><b>闭环反馈</b><span>成果跟踪<br>回执回传两组</span><em>状态可追溯</em></div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>188</b><span>数据表</span></div>
+    <div class="stat"><b>11</b><span>前端页面</span></div>
+    <div class="stat"><b>1148</b><span>后端源文件</span></div>
+    <div class="stat"><b>241</b><span>测试用例全通过</span></div>
+  </div>
+
+  <div class="points">
+    <div class="point">
+      <h3><i></i>三层因子体系</h3>
+      <p>基础因子直接由净值计算，衍生与风格因子逐级加权。<b>复合评分</b>含动量、稳健、均衡风格三因子，评分截断在 0–100。</p>
+    </div>
+    <div class="point">
+      <h3><i></i>AI 智能问答</h3>
+      <p>三级回退策略：本地 <code>Ollama</code> → Dify → 内置引擎。实测返回 <code>source: ollama</code>，无外网依赖。</p>
+    </div>
+    <div class="point">
+      <h3><i></i>一键启动交付</h3>
+      <p><code>CheckEnv</code> 环境自检 + <code>Start</code> 自动建库导入，无需编译与手工配置，解压即用。</p>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div>
+      <div class="tagline">技术栈　Vue 3 · Spring Boot · MySQL 8 · Node.js</div>
+      <div style="margin-top:8px">68 只公募基金样本 · 31 个 SQL 迁移脚本 · 17 条用户故事</div>
+    </div>
+    <div class="stack">
+      东北大学软件学院<br>金融科技软件产品构建实训<br>2026 年 12 月
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
