@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>富伴 WealthMate｜宣传概念图</title>
+<style>
+  :root{
+    --gold:#d69643;
+    --violet:#a78bfa;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font:16px/1.6 "Segoe UI","Microsoft YaHei UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:#0d0f1e;display:grid;place-items:center;min-height:100vh;padding:24px;
+  }
+  /* 3:4 竖版：1200 × 1600 */
+  .poster{
+    position:relative;width:1200px;height:1600px;overflow:hidden;
+    background:
+      radial-gradient(1400px 900px at 50% 34%, rgba(124,92,232,.5) 0%, rgba(124,92,232,0) 62%),
+      radial-gradient(900px 700px at 88% 8%, rgba(214,150,67,.22) 0%, rgba(214,150,67,0) 55%),
+      radial-gradient(800px 800px at 10% 96%, rgba(76,44,160,.55) 0%, rgba(76,44,160,0) 60%),
+      linear-gradient(172deg,#171040 0%,#241566 46%,#12092e 100%);
+    color:#fff;display:flex;flex-direction:column;align-items:center;
+  }
+
+  /* ── 背景：上升曲线 + 网格 + 光斑 ── */
+  .bg{position:absolute;inset:0;pointer-events:none}
+  .bg .grid{
+    position:absolute;inset:0;opacity:.07;
+    background-image:
+      linear-gradient(rgba(255,255,255,.5) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.5) 1px,transparent 1px);
+    background-size:100px 100px;
+    mask-image:radial-gradient(900px 700px at 50% 42%,#000 30%,transparent 78%);
+    -webkit-mask-image:radial-gradient(900px 700px at 50% 42%,#000 30%,transparent 78%);
+  }
+  .bg svg{position:absolute;left:0;top:560px;width:1200px;height:560px}
+  .glow{position:absolute;border-radius:50%;filter:blur(60px)}
+  .glow.g1{width:340px;height:340px;top:430px;left:430px;background:rgba(167,139,250,.32)}
+  .glow.g2{width:220px;height:220px;top:700px;right:120px;background:rgba(214,150,67,.2)}
+
+  .content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;width:100%;height:100%;padding:96px 80px 84px}
+
+  /* ── 顶部品牌 ── */
+  .brand{display:flex;align-items:center;gap:20px}
+  .mark{width:76px;height:76px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.4))}
+  .brandname{font-size:30px;font-weight:700;letter-spacing:.06em}
+  .brandname small{display:block;font-size:16px;font-weight:400;letter-spacing:.34em;color:rgba(255,255,255,.5);margin-top:6px}
+
+  /* ── 主标题 ── */
+  .title{margin-top:96px;text-align:center}
+  .title .kicker{
+    display:inline-block;font-size:19px;letter-spacing:.42em;color:var(--gold);
+    border:1px solid rgba(214,150,67,.45);border-radius:999px;padding:10px 30px 10px 34px;font-weight:600;
+  }
+  .title h1{
+    margin-top:44px;font-size:104px;line-height:1.1;font-weight:800;letter-spacing:.02em;
+    background:linear-gradient(180deg,#fff 30%,#c9b8f5 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 10px 40px rgba(124,92,232,.35);
+  }
+  .title h2{margin-top:26px;font-size:40px;font-weight:400;color:rgba(255,255,255,.86);letter-spacing:.08em}
+  .title .sub{margin-top:34px;font-size:24px;color:rgba(255,255,255,.6);letter-spacing:.04em}
+  .title .sub b{color:#fff;font-weight:600}
+
+  /* ── 核心概念：一个词 ── */
+  .concept{margin-top:88px;display:flex;align-items:center;gap:34px}
+  .concept .word{
+    font-size:52px;font-weight:700;letter-spacing:.1em;
+    color:#fff;text-shadow:0 4px 24px rgba(167,139,250,.5);
+  }
+  .concept .dot{width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 18px rgba(214,150,67,.8)}
+  .concept .line{width:120px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent)}
+
+  /* ── 三组闭环：环形节点 ── */
+  .loop{margin-top:78px;display:flex;align-items:center;gap:0}
+  .node{
+    width:236px;height:236px;border-radius:50%;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.2);
+    backdrop-filter:blur(6px);box-shadow:0 12px 40px rgba(0,0,0,.28);
+  }
+  .node.hot{background:rgba(167,139,250,.18);border-color:rgba(167,139,250,.55);box-shadow:0 12px 46px rgba(124,92,232,.4)}
+  .node b{font-size:30px;font-weight:700}
+  .node span{font-size:17px;color:rgba(255,255,255,.62);letter-spacing:.04em}
+  .link{width:70px;height:2px;background:linear-gradient(90deg,rgba(255,255,255,.1),rgba(255,255,255,.45),rgba(255,255,255,.1));position:relative}
+  .link::after{content:"";position:absolute;right:-2px;top:-5px;border-left:11px solid rgba(255,255,255,.5);border-top:6px solid transparent;border-bottom:6px solid transparent}
+
+  /* ── 底部：三词主张 ── */
+  .claims{margin-top:auto;display:flex;gap:60px;align-items:flex-start}
+  .claim{text-align:center}
+  .claim b{display:block;font-size:26px;font-weight:700;color:#fff;letter-spacing:.06em}
+  .claim span{display:block;margin-top:12px;font-size:17px;color:rgba(255,255,255,.55);letter-spacing:.04em}
+  .sep{width:1px;height:56px;background:rgba(255,255,255,.18);margin-top:6px}
+
+  .foot{margin-top:56px;font-size:17px;letter-spacing:.3em;color:rgba(255,255,255,.38)}
+
+  @media print{body{background:#fff;padding:0}.poster{width:100%;height:auto;aspect-ratio:3/4}}
+</style>
+</head>
+<body>
+
+<div class="poster">
+  <div class="bg" aria-hidden="true">
+    <div class="grid"></div>
+    <div class="glow g1"></div>
+    <div class="glow g2"></div>
+    <svg viewBox="0 0 1200 560" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="curve" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stop-color="#7c5ce8" stop-opacity="0"/>
+          <stop offset=".55" stop-color="#a78bfa" stop-opacity=".85"/>
+          <stop offset="1" stop-color="#d69643" stop-opacity=".9"/>
+        </linearGradient>
+        <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#a78bfa" stop-opacity=".28"/>
+          <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M0 520 C 220 500, 340 430, 520 380 S 820 250, 980 160 S 1140 60, 1200 30 L1200 560 L0 560 Z" fill="url(#fill)"/>
+      <path d="M0 520 C 220 500, 340 430, 520 380 S 820 250, 980 160 S 1140 60, 1200 30" fill="none" stroke="url(#curve)" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="980" cy="160" r="9" fill="#fff" opacity=".9"/>
+      <circle cx="980" cy="160" r="20" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+      <circle cx="1200" cy="30" r="7" fill="#d69643"/>
+    </svg>
+  </div>
+
+  <div class="content">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 40 40">
+        <path d="M2 28 14 7h8L10 28z" fill="#b9a5e8"/>
+        <path d="M13 33 28 7h9L22 33z" fill="#fff"/>
+        <path d="m27 33 6-10 5 10Z" fill="#d69643"/>
+      </svg>
+      <div class="brandname">富伴 WealthMate<small>V4 联合交付版</small></div>
+    </div>
+
+    <div class="title">
+      <span class="kicker">基金因子投研协作平台</span>
+      <h1>让研究落地</h1>
+      <h2>从选基到上架，一条链路走完</h2>
+      <p class="sub">研究 <b>→</b> 配权 <b>→</b> 回测 <b>→</b> 上架 <b>→</b> 跟踪</p>
+    </div>
+
+    <div class="concept">
+      <span class="line"></span>
+      <span class="dot"></span>
+      <span class="word">三组协同 · 一站闭环</span>
+      <span class="dot"></span>
+      <span class="line"></span>
+    </div>
+
+    <div class="loop">
+      <div class="node hot"><b>基金组</b><span>选基研究</span></div>
+      <div class="link"></div>
+      <div class="node"><b>因子组</b><span>计算配权</span></div>
+      <div class="link"></div>
+      <div class="node"><b>交易组</b><span>回测上架</span></div>
+    </div>
+
+    <div class="claims">
+      <div class="claim"><b>离线可用</b><span>本地部署 · 数据冻结</span></div>
+      <div class="sep"></div>
+      <div class="claim"><b>结果可复现</b><span>68 只基金样本库</span></div>
+      <div class="sep"></div>
+      <div class="claim"><b>解压即用</b><span>一键启动 · 免编译</span></div>
+    </div>
+
+    <div class="foot">WEALTHMATE · 基金 · 因子 · 交易 三组联合</div>
+  </div>
+</div>
+
+</body>
+</html>
