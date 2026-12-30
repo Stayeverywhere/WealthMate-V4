@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>富伴 WealthMate｜项目汇报</title>
+<style>
+  :root{
+    --purple:#5534b0;
+    --purple-l:#7a52d6;
+    --purple-d:#3c2482;
+    --ink:#1c2333;
+    --muted:#657087;
+    --line:#e4e7ee;
+    --faint:#f6f7fb;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font:16px/1.7 "Segoe UI","Microsoft YaHei UI","PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);background:#20223a;overflow:hidden;
+  }
+
+  /* 舞台 */
+  #deck{position:fixed;inset:0;display:grid;place-items:center}
+  .slide{
+    position:absolute;width:min(1180px,94vw);aspect-ratio:16/9;
+    max-height:92vh;background:#fff;border-radius:10px;
+    box-shadow:0 24px 60px rgba(0,0,0,.45);
+    padding:52px 62px;display:none;flex-direction:column;
+    overflow:hidden;
+  }
+  .slide.on{display:flex}
+
+  /* 通用排版 */
+  .eyebrow{font-size:13px;letter-spacing:.14em;color:var(--purple);font-weight:600;text-transform:uppercase;margin-bottom:10px}
+  h1{font-size:40px;line-height:1.25;letter-spacing:-.01em}
+  h2{font-size:30px;line-height:1.3;margin-bottom:6px}
+  .lead{color:var(--muted);font-size:16px;margin-top:8px;max-width:62ch}
+  .rule{width:56px;height:4px;background:var(--purple);border-radius:2px;margin:16px 0 22px}
+  .body{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+
+  .card{border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:#fff}
+  .card.soft{background:var(--faint);border-color:transparent}
+  .card.purple{background:linear-gradient(135deg,var(--purple-l),var(--purple));color:#fff;border:0}
+  .card h3{font-size:17px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+  .card p{font-size:14.5px;color:var(--muted);line-height:1.75}
+  .card.purple p{color:rgba(255,255,255,.88)}
+  .card ul{list-style:none;font-size:14.5px;color:var(--muted);line-height:1.85}
+  .card li::before{content:"·";margin-right:7px}
+  .card.purple li{color:rgba(255,255,255,.9)}
+  .card.purple li::before{color:rgba(255,255,255,.6)}
+
+  .tag{display:inline-block;font-size:12px;padding:3px 9px;border-radius:20px;background:#eee9fb;color:var(--purple);font-weight:600;margin-right:6px}
+  .tag.g{background:#e6f4ea;color:#0b7a45}
+  .tag.o{background:#fdefe3;color:#b25c00}
+
+  .stat{text-align:left}
+  .stat b{display:block;font-size:34px;line-height:1.1;color:var(--purple);font-weight:700;letter-spacing:-.02em}
+  .stat span{font-size:13px;color:var(--muted)}
+
+  .flow{display:flex;align-items:center;gap:0;flex-wrap:nowrap}
+  .step{flex:1;border:1px solid var(--line);border-radius:10px;padding:14px 12px;text-align:center;background:#fff;position:relative}
+  .step.on{border-color:var(--purple);background:#f7f4ff}
+  .step b{display:block;font-size:14.5px;margin-bottom:4px}
+  .step span{font-size:12.5px;color:var(--muted);line-height:1.6;display:block}
+  .arrow{flex:none;width:30px;height:2px;background:#c9cfe0;position:relative;margin:0 3px}
+  .arrow::after{content:"";position:absolute;right:-1px;top:-4px;border-left:7px solid #c9cfe0;border-top:5px solid transparent;border-bottom:5px solid transparent}
+
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+  th{font-size:13px;color:var(--muted);font-weight:600;background:var(--faint)}
+  td code{font-family:Consolas,monospace;font-size:13px;background:var(--faint);padding:2px 6px;border-radius:4px;color:var(--purple-d)}
+
+  .quote{border-left:4px solid var(--purple);padding:6px 0 6px 16px;font-size:15px;color:var(--ink);line-height:1.8}
+  .quote small{display:block;color:var(--muted);font-size:13px;margin-top:6px}
+
+  code.block{display:block;font-family:Consolas,monospace;font-size:13.5px;background:#1e2138;color:#d7dcf0;padding:14px 18px;border-radius:8px;line-height:1.85;overflow:hidden}
+  code.block .c{color:#8b93b5}
+  code.block .k{color:#a5b4fc}
+  code.block .s{color:#86efac}
+
+  /* 封面 */
+  .cover{background:linear-gradient(135deg,#2a1a5e 0%,var(--purple) 55%,#3c2482 100%);color:#fff;justify-content:center}
+  .cover .eyebrow{color:rgba(255,255,255,.7)}
+  .cover h1{font-size:46px;max-width:20ch}
+  .cover .lead{color:rgba(255,255,255,.82);font-size:17px}
+  .cover .meta{margin-top:34px;display:flex;gap:28px;font-size:14px;color:rgba(255,255,255,.75);flex-wrap:wrap}
+  .cover .rule{background:rgba(255,255,255,.85)}
+  .mark{position:absolute;right:54px;top:48px;width:74px;height:74px;opacity:.9}
+
+  /* 结尾 */
+  .end{background:linear-gradient(135deg,#2a1a5e,var(--purple));color:#fff;justify-content:center;align-items:center;text-align:center}
+  .end h1{font-size:42px}
+  .end .lead{color:rgba(255,255,255,.8)}
+
+  /* 页脚与导航 */
+  .foot{position:absolute;left:62px;right:62px;bottom:26px;display:flex;justify-content:space-between;font-size:12.5px;color:#9aa3b8}
+  .cover .foot,.end .foot{color:rgba(255,255,255,.55)}
+
+  #bar{position:fixed;left:0;top:0;height:3px;background:var(--purple-l);width:0;z-index:50;transition:width .25s ease}
+  #hud{position:fixed;right:18px;bottom:16px;z-index:50;display:flex;align-items:center;gap:10px;font-size:13px;color:#cdd3e6}
+  #hud button{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#e7eaf5;width:32px;height:30px;border-radius:6px;cursor:pointer;font-size:14px}
+  #hud button:hover{background:rgba(255,255,255,.18)}
+  #hud .num{min-width:58px;text-align:center;font-variant-numeric:tabular-nums}
+  #hint{position:fixed;left:18px;bottom:16px;z-index:50;font-size:12.5px;color:rgba(255,255,255,.45)}
+
+  @media print{
+    body{background:#fff;overflow:visible}
+    #deck{position:static;display:block}
+    .slide{display:flex!important;position:static;width:100%;aspect-ratio:auto;max-height:none;height:100vh;
+      box-shadow:none;border-radius:0;page-break-after:always;break-after:page}
+    #bar,#hud,#hint{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div id="bar"></div>
+<div id="deck">
+
+  <!-- 1 封面 -->
+  <section class="slide cover on">
+    <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+      <path d="M2 28 14 7h8L10 28z" fill="rgba(255,255,255,.55)"/>
+      <path d="M13 33 28 7h9L22 33z" fill="rgba(255,255,255,.9)"/>
+      <path d="m27 33 6-10 5 10Z" fill="#d69643"/>
+    </svg>
+    <div class="body">
+      <div class="eyebrow">WealthMate V4 · 联合交付版</div>
+      <h1>富伴 WealthMate<br>基金因子投研协作平台</h1>
+      <div class="rule"></div>
+      <p class="lead">打通「研究 → 配权 → 回测 → 上架 → 跟踪」完整投研闭环，<br>基金组 · 因子组 · 交易组三组协同，本地部署离线可用。</p>
+      <div class="meta">
+        <span>技术栈　Vue 3 · Spring Boot · MySQL 8 · Node.js</span>
+        <span>部署　Windows 一键启动</span>
+        <span>汇报日期　2026-12-30</span>
+      </div>
+    </div>
+    <div class="foot"><span>富伴 WealthMate</span><span>01</span></div>
+  </section>
+
+  <!-- 2 背景与目标 -->
+  <section class="slide">
+    <div class="body">
+      <div class="eyebrow">01 · 项目概述</div>
+      <h2>背景与目标</h2>
+      <div class="rule"></div>
+      <div class="grid3">
+        <div class="card">
+          <h3>现状痛点</h3>
+          <ul>
+            <li>投研流程分散在表格与文档中</li>
+            <li>研究结论难以量化验证</li>
+            <li>组间交接靠截图，无法追溯</li>
+            <li>环境搭建耗时，数据不一致</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>项目目标</h3>
+          <ul>
+            <li>一套系统承载完整投研链路</li>
+            <li>因子化量化研究结论</li>
+            <li>结构化文件交接可追溯</li>
+            <li>解压即用，无需编译配置</li>
+          </ul>
+        </div>
+        <div class="card purple">
+          <h3>核心价值</h3>
+          <ul>
+            <li>三组角色分工清晰</li>
+            <li>数据本地冻结，结果可复现</li>
+            <li>AI 问答离线辅助研究</li>
+            <li>研究到上架全程留痕</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>项目概述</span><span>02</span></div>
+  </section>
+
+  <!-- 3 系统全景 -->
+  <section class="slide">
+    <div class="body">
+      <div class="eyebrow">01 · 项目概述</div>
+      <h2>系统全景与三组协作</h2>
+      <div class="rule"></div>
+      <div class="flow" style="margin-bottom:22px">
+        <div class="step on"><b>基金组</b><span>选基研究<br>模拟组合 · 研究社区</span></div>
+        <div class="arrow"></div>
+        <div class="step on"><b>因子组</b><span>计算配权<br>因子树 · 多因子分析</span></div>
+        <div class="arrow"></div>
+        <div class="step on"><b>交易组</b><span>回测上架<br>投研交接 · 审核</span></div>
+        <div class="arrow"></div>
+        <div class="step"><b>闭环反馈</b><span>成果跟踪<br>回执回传两组</span></div>
+      </div>
+      <div class="grid4">
+        <div class="card soft stat"><b>188</b><span>数据表</span></div>
+        <div class="card soft stat"><b>11</b><span>前端页面</span></div>
+        <div class="card soft stat"><b>1148</b><span>后端 Java 源文件</span></div>
+        <div class="card soft stat"><b>241</b><span>自动化测试用例</span></div>
+      </div>
+      <p class="lead" style="margin-top:18px">组间通过 <code style="background:var(--faint);padding:2px 6px;border-radius:4px">.json</code> 文件交接，各组数据独立保存，互不干扰但流程贯通。</p>
+    </div>
+    <div class="foot"><span>项目概述</span><span>03</span></div>
+  </section>
+
+  <!-- 4 基金研究模块 -->
+  <section class="slide">
+    <div class="body">
+      <div class="eyebrow">02 · 核心功能</div>
+      <h2>基金研究模块</h2>
+      <div class="rule"></div>
+      <div class="grid3">
+        <div class="card">
+          <h3><span class="tag">模拟组合</span></h3>
+          <p>选择至少 4 只有净值记录的基金，权重合计须为 100%。支持组合对比、自选池管理与研究交接提交。</p>
+        </div>
+        <div class="card">
+          <h3><span class="tag">研究社区</span></h3>
+          <p>帖子、评论、点赞、关注四张核心表联动，按分类与基金双维度组织内容，研究成果可沉淀分享。</p>
+        </div>
+        <div class="card">
+          <h3><span class="tag">成果跟踪</span></h3>
+          <p>跟踪组合上架后的表现，接收交易组运营回执，形成研究结论的闭环验证。</p>
+        </div>
+      </div>
+      <div class="card soft" style="margin-top:20px">
+        <h3>研究社区数据模型</h3>
+        <p style="color:var(--muted)">community_post（帖子）· community_comment（评论）· community_like（点赞）· community_author_follow（关注）· community_author_profile（作者资料）· community_post_view（浏览记录）—— 六表联动支撑完整社区行为。</p>
+      </div>
+    </div>
+    <div class="foot"><span>核心功能</span><span>04</span></div>
+  </section>
+
+  <!-- 5 因子管理模块 -->
+  <section class="slide">
+    <div class="body">
+      <div class="eyebrow">02 · 核心功能</div>
+      <h2>因子管理模块</h2>
+      <div class="rule"></div>
+      <div class="grid2" style="gap:20px">
+        <div class="card">
+          <h3>三层因子体系</h3>
+          <ul>
+            <li><b>基础因子</b>　从净值直接计算：区间收益、波动率、最大回撤、夏普比率</li>
+            <li><b>衍生因子</b>　基础因子加权组合，含复合评分</li>
+            <li><b>风格因子</b>　衍生因子再加权，如均衡风格评分</li>
+          </ul>
+        </div>
+        <div class="card purple">
+          <h3>复合评分三因子</h3>
+          <ul>
+            <li>动量评分 = clip(50 + 2 × 近63期收益, 0, 100)</li>
+            <li>稳健评分 = clip(100 − 2 × 波动率 − 回撤, 0, 100)</li>
+            <li>均衡风格评分 = 0.5 × 动量 + 0.5 × 稳健</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grid4" style="margin-top:20px">
+        <div class="card soft"><h3 style="font-size:15px">因子查询</h3><p>因子树按分类挂载，支持数值曲线与表格导出</p></div>
+        <div class="card soft"><h3 style="font-size:15px">基础因子维护</h3><p>内嵌基础因子与计算记录两个标签页，支持重算</p></div>
+        <div class="card soft"><h3 style="font-size:15px">衍生/风格管理</h3><p>权重组合预览，权重和须为 100%</p></div>
+        <div class="card soft"><h3 style="font-size:15px">多因子分析</h3><p>IC 时序、相关性热力图、分层净值与回测</p></div>
+      </div>
+    </div>
+    <div class="foot"><span>核心功能</span><span>05</span></div>
+  </section>
+
+  <!-- 6 AI 智能问答 -->
+  <section class="slide">
+    <div class="body">
+      <div class="eyebrow">02 · 核心功能</div>
+      <h2>AI 智能问答<span class="tag g" style="margin-left:12px;vertical-align:middle">离线可用</span></h2>
+      <div class="rule"></div>
+      <div class="grid2" style="gap:20px">
+        <div>
+          <div class="card" style="margin-bottom:16px">
+            <h3>三级回退策略</h3>
+            <ul>
+              <li><b>第一级</b>　本地 Ollama 大模型（qwen2.5:3b）</li>
+              <li><b>第二级</b>　Dify 服务（需配置 API Key）</li>
+              <li><b>第三级</b>　内置因子库问答引擎</li>
+            </ul>
+          </div>
+          <div class="card soft">
+            <h3>交互设计</h3>
+            <p>右侧固定侧边栏 + 可拖拽悬浮球（松手自动吸附两侧）。初始页展示快捷问题，回答引用因子库真实定义与数值。</p>
+          </div>
+        </div>
+        <div>
+          <code class="block"><span class="c">// 后端三级策略</span><br>
+<span class="k">if</span> (ollamaReady()) {<br>
+&nbsp;&nbsp;<span class="k">return</span> ollamaChat(query)  <span class="c">// 本地推理</span><br>
+}<br>
+<span class="k">try</span> {<br>
+&nbsp;&nbsp;<span class="k">return</span> difyChat(query)      <span class="c">// 服务回退</span><br>
+} <span class="k">catch</span> {<br>
+&nbsp;&nbsp;<span class="k">return</span> <span class="s">fail</span>  <span class="c">// 前端内置引擎兜底</span><br>
+}</code>
+          <p class="lead" style="margin-top:14px;font-size:14px">为何坚持离线可用：实训环境无法保证外网，AI 必须在本机跑通才算真正可用。</p>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>核心功能</span><span>06</span></div>
+  </section>
+
+  <!-- 7 三组交接流程 -->
+  <section class="slide">
+    <div class="body">
+      <div class="eyebrow">02 · 核心功能</div>
+      <h2>三组交接：五步闭环</h2>
+      <div class="rule"></div>
+      <table>
+        <thead>
+          <tr><th style="width:52px">#</th><th style="width:130px">责任组</th><th>动作</th><th style="width:190px">产出物</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>①</td><td><b>基金组</b></td><td>选基建仓，提交因子分析</td><td><code>研究文件.json</code></td></tr>
+          <tr><td>②</td><td><b>因子组</b></td><td>导入研究文件，评分配权，提交运营</td><td><code>因子方案.json</code></td></tr>
+          <tr><td>③</td><td><b>交易组</b></td><td>生成策略草稿，运行区间回测</td><td>策略草稿 + 回测报告</td></tr>
+          <tr><td>④</td><td><b>交易组</b></td><td>审核通过并上架，客户可模拟申购</td><td>已上架产品</td></tr>
+          <tr><td>⑤</td><td><b>交易组→两组</b></td><td>导出运营回执回传</td><td><code>运营回执.json</code></td></tr>
+        </tbody>
+      </table>
+      <div class="grid2" style="margin-top:20px;gap:20px">
+        <div class="card soft"><h3 style="font-size:15px">为何用文件交接</h3><p>三组解耦、可离线流转、每份文件可追溯校验，不依赖实时服务互通。</p></div>
+        <div class="card soft"><h3 style="font-size:15px">进度同步机制</h3><p>状态不自动推送，需重新导出回执再导入，避免多端状态不一致。</p></div>
+      </div>
+    </div>
+    <div class="foot"><span>核心功能</span><span>07</span></div>
+  </section>
+
+  <!-- 8 工程化与质量 -->
+  <section class="slide">
+    <div class="body">
+      <div class="eyebrow">02 · 核心功能</div>
+      <h2>工程化与质量保障</h2>
+      <div class="rule"></div>
+      <div class="grid3" style="margin-bottom:20px">
+        <div class="card">
+          <h3>一键启动</h3>
+          <code class="block" style="font-size:12.5px;padding:10px 12px">CheckEnv.cmd<br><span class="c">→ 环境自检</span><br>Start.cmd<br><span class="c">→ 自动建库导入</span></code>
+          <p style="margin-top:10px">无需手动导入 SQL、无需改密码、无需编译。</p>
+        </div>
+        <div class="card">
+          <h3>增量迁移</h3>
+          <p>31 个 SQL 脚本按序执行，已运行实例只重放新迁移，通过 <code style="font-family:Consolas,monospace">ua_release</code> 表记录版本，保证升级不重复。</p>
+        </div>
+        <div class="card">
+          <h3>自动化测试</h3>
+          <p>前端 25 个测试文件 / <b>241 个用例</b>全通过，后端编译校验，每次改动均跑全量回归。</p>
+        </div>
+      </div>
+      <div class="grid4">
+        <div class="card soft stat"><b>26</b><span>Git 提交</span></div>
+        <div class="card soft stat"><b>31</b><span>SQL 迁移脚本</span></div>
+        <div class="card soft stat"><b>7</b><span>前端复用组件</span></div>
+        <div class="card soft stat"><b>5</b><span>服务端口协同</span></div>
+      </div>
+    </div>
+    <div class="foot"><span>核心功能</span><span>08</span></div>
+  </section>
+
+  <!-- 9 用户旅程地图 -->
+  <section class="slide">
+    <div class="body">
+      <div class="eyebrow">03 · 设计思考</div>
+      <h2>研究员用户旅程地图</h2>
+      <div class="rule"></div>
+      <div class="flow" style="margin-bottom:18px">
+        <div class="step"><b>熟悉环境</b><span>数据从哪来？<br>😐</span></div>
+        <div class="arrow"></div>
+        <div class="step"><b>基金研究</b><span>因子怎么选？<br>🙁 最困惑</span></div>
+        <div class="arrow"></div>
+        <div class="step on"><b>因子配权</b><span>配权有意义吗？<br>🙂</span></div>
+        <div class="arrow"></div>
+        <div class="step"><b>回测上架</b><span>审核能过吗？<br>😐</span></div>
+        <div class="arrow"></div>
+        <div class="step on"><b>跟踪复盘</b><span>闭环验证了思路<br>😄</span></div>
+      </div>
+      <div class="grid3">
+        <div class="card"><h3 style="font-size:15px">关键洞察</h3><p>情绪最低点在「基金研究」——用户不清楚因子含义与适用场景，这是体验瓶颈。</p></div>
+        <div class="card"><h3 style="font-size:15px">我们的应对</h3><p>因子树按分类挂载 + 复合评分给出计算过程 + AI 问答随时解释因子含义。</p></div>
+        <div class="card"><h3 style="font-size:15px">改进方向</h3><p>因子增加「适用场景」标签，研究结论可一键沉淀为社区帖子。</p></div>
+      </div>
+      <p class="lead" style="margin-top:16px;font-size:14px">完整版含触点、想法感受、情绪曲线与改进建议四层，见附件 <b>journey-map.html</b>。</p>
+    </div>
+    <div class="foot"><span>设计思考</span><span>09</span></div>
+  </section>
+
+  <!-- 10 关键设计决策 -->
+  <section class="slide">
+    <div class="body">
+      <div class="eyebrow">03 · 设计思考</div>
+      <h2>四个关键设计决策</h2>
+      <div class="rule"></div>
+      <div class="grid2" style="gap:18px">
+        <div class="card">
+          <h3>① 本地冻结数据快照</h3>
+          <p>教学环境需要结果可复现。若接实时行情，每次演示数据都不同，无法验证模型效果。冻结快照保证任何人任何时候跑出的结论一致。</p>
+        </div>
+        <div class="card">
+          <h3>② 复合评分归入衍生因子库</h3>
+          <p>复合评分是<b>分类</b>而非因子，其下三个因子类型为 DERIVED/STYLE。原实现只从基础因子里匹配，导致分类下为空且错位归类——按因子类型对齐分类归属后才正确显示。</p>
+        </div>
+        <div class="card">
+          <h3>③ AI 三级回退而非单一依赖</h3>
+          <p>实训环境外网不保证可用。若只依赖云端 API，演示必然失败。本地模型优先 + 服务回退 + 内置引擎兜底，任何网络条件下都能给出回答。</p>
+        </div>
+        <div class="card">
+          <h3>④ 文件交接而非实时接口互通</h3>
+          <p>三组若共用实时接口，任一组宕机即全链路中断。文件交接让各组独立运行，产出物天然留痕、可校验、可离线流转。</p>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>设计思考</span><span>10</span></div>
+  </section>
+
+  <!-- 11 挑战与解决 -->
+  <section class="slide">
+    <div class="body">
+      <div class="eyebrow">03 · 设计思考</div>
+      <h2>典型问题排查实例</h2>
+      <div class="rule"></div>
+      <table>
+        <thead>
+          <tr><th style="width:210px">现象</th><th>根因定位过程</th><th style="width:200px">解决</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>复合评分点击无反应</b></td>
+            <td>点击处理函数只认可真因子，分类节点被守卫直接 return；且树默认全展开，分类本就无需展开</td>
+            <td>分类节点改为展开/收起切换</td>
+          </tr>
+          <tr>
+            <td><b>AI 只回「网络错误」</b></td>
+            <td>启动脚本 classpath 首位是运行时产物目录，加载的是改造前旧编译版本，新代码从未生效</td>
+            <td>走项目构建流程重建产物</td>
+          </tr>
+          <tr>
+            <td><b>社区评论导入 0 条</b></td>
+            <td>Windows 下 MySQL 输出 CRLF 换行，split 残留 \r 使 ID 转为 NaN；另有解构层级错误，均静默失败</td>
+            <td>正则切分 + 修正解构，逐项查库验证</td>
+          </tr>
+          <tr>
+            <td><b>7B 模型显存溢出</b></td>
+            <td>WDDM 模式下无法分配 4.37GB 连续显存块，nvidia-smi 显示显存空闲仍报错</td>
+            <td>改用 3B 模型，配置项可环境变量切换</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="lead" style="margin-top:16px;font-size:14px">共同经验：静默失败最难查——不报错但结果不对，必须直接查底层数据验证，不能只看接口返回成功。</p>
+    </div>
+    <div class="foot"><span>设计思考</span><span>11</span></div>
+  </section>
+
+  <!-- 12 演示与部署 -->
+  <section class="slide">
+    <div class="body">
+      <div class="eyebrow">04 · 部署演示</div>
+      <h2>三步启动，解压即用</h2>
+      <div class="rule"></div>
+      <div class="flow" style="margin-bottom:22px">
+        <div class="step on"><b>① 解压</b><span>纯英文短路径<br>如 D:\WM</span></div>
+        <div class="arrow"></div>
+        <div class="step on"><b>② 环境自检</b><span>CheckEnv.cmd<br>缺什么装什么</span></div>
+        <div class="arrow"></div>
+        <div class="step on"><b>③ 启动</b><span>Start.cmd<br>自动建库导入</span></div>
+        <div class="arrow"></div>
+        <div class="step"><b>访问</b><span>127.0.0.1:5197<br>显示 4/4 已就绪</span></div>
+      </div>
+      <div class="grid2" style="gap:20px">
+        <div class="card">
+          <h3>环境要求</h3>
+          <ul>
+            <li>Node.js 22（保留 Add to PATH）</li>
+            <li>JDK 21（Windows x64）</li>
+            <li>MySQL Server 8.0（必须是 Server）</li>
+            <li>可选：Ollama + qwen2.5:3b 启用 AI 问答</li>
+          </ul>
+        </div>
+        <div class="card soft">
+          <h3>交付特性</h3>
+          <ul>
+            <li>数据库密码自动生成，无需手工配置</li>
+            <li>前端产物已构建，无需 npm install</li>
+            <li>数据存于 runtime/，重启保留</li>
+            <li>Demo.cmd 独立演示环境，与日常数据隔离</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>部署演示</span><span>12</span></div>
+  </section>
+
+  <!-- 13 成果与收获 -->
+  <section class="slide">
+    <div class="body">
+      <div class="eyebrow">04 · 总结</div>
+      <h2>成果与个人收获</h2>
+      <div class="rule"></div>
+      <div class="grid4" style="margin-bottom:22px">
+        <div class="card soft stat"><b>11</b><span>功能页面</span></div>
+        <div class="card soft stat"><b>188</b><span>数据表</span></div>
+        <div class="card soft stat"><b>241</b><span>测试用例全通过</span></div>
+        <div class="card soft stat"><b>26</b><span>版本提交</span></div>
+      </div>
+      <div class="grid3">
+        <div class="card">
+          <h3>技术能力</h3>
+          <ul>
+            <li>Vue 3 组件化与路由权限设计</li>
+            <li>Spring Boot 多模块与 JPA/JDBC 双模式</li>
+            <li>MySQL 索引优化与迁移版本管理</li>
+            <li>Node.js 网关代理与进程编排</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>工程思维</h3>
+          <ul>
+            <li>改动必跑全量回归再提交</li>
+            <li>静默失败须查底层数据验证</li>
+            <li>构建产物与源码分离管理</li>
+            <li>交付物面向使用者而非开发者</li>
+          </ul>
+        </div>
+        <div class="card purple">
+          <h3>协作认知</h3>
+          <ul>
+            <li>角色边界清晰才能并行开发</li>
+            <li>交接契约比接口调用更稳健</li>
+            <li>文档与代码需同步演进</li>
+            <li>可复现性是团队信任基础</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>总结</span><span>13</span></div>
+  </section>
+
+  <!-- 14 展望与致谢 -->
+  <section class="slide end">
+    <div class="body" style="align-items:center;text-align:center">
+      <div class="eyebrow" style="color:rgba(255,255,255,.7)">04 · 总结</div>
+      <h1>未来方向与致谢</h1>
+      <div class="rule" style="background:rgba(255,255,255,.85);margin:20px auto 26px"></div>
+      <div class="grid3" style="max-width:900px;gap:20px;text-align:left">
+        <div style="border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:16px 18px">
+          <h3 style="font-size:16px;margin-bottom:8px">功能展望</h3>
+          <p style="font-size:14px;color:rgba(255,255,255,.8);line-height:1.8">接入真实行情数据源<br>模型策略参数化调优<br>移动端适配与推送</p>
+        </div>
+        <div style="border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:16px 18px">
+          <h3 style="font-size:16px;margin-bottom:8px">技术展望</h3>
+          <p style="font-size:14px;color:rgba(255,255,255,.8);line-height:1.8">因子计算异步化<br>回测并行加速<br>容器化一键部署</p>
+        </div>
+        <div style="border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:16px 18px">
+          <h3 style="font-size:16px;margin-bottom:8px">致谢</h3>
+          <p style="font-size:14px;color:rgba(255,255,255,.8);line-height:1.8">感谢指导教师的过程把关<br>感谢两组同学的联调配合<br>感谢开源社区的技术支持</p>
+        </div>
+      </div>
+      <p class="lead" style="margin-top:32px;font-size:18px;color:#fff">感谢聆听　·　欢迎提问</p>
+    </div>
+    <div class="foot"><span>富伴 WealthMate</span><span>14</span></div>
+  </section>
+
+</div>
+
+<div id="hud">
+  <button id="prev" title="上一页">‹</button>
+  <span class="num"><span id="cur">1</span> / <span id="total">14</span></span>
+  <button id="next" title="下一页">›</button>
+  <button id="fs" title="全屏">⛶</button>
+</div>
+<div id="hint">← → 翻页 · F 全屏 · P 打印为 PDF</div>
+
+<script>
+  const slides=[...document.querySelectorAll('.slide')]
+  let i=0
+  const cur=document.getElementById('cur'),total=document.getElementById('total'),bar=document.getElementById('bar')
+  total.textContent=slides.length
+  function show(n){
+    i=Math.max(0,Math.min(n,slides.length-1))
+    slides.forEach((s,k)=>s.classList.toggle('on',k===i))
+    cur.textContent=i+1
+    bar.style.width=((i+1)/slides.length*100)+'%'
+    location.hash='#'+(i+1)
+  }
+  document.getElementById('prev').onclick=()=>show(i-1)
+  document.getElementById('next').onclick=()=>show(i+1)
+  document.getElementById('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+  addEventListener('keydown',e=>{
+    if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)}
+    else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(i-1)}
+    else if(e.key==='Home')show(0)
+    else if(e.key==='End')show(slides.length-1)
+    else if(e.key.toLowerCase()==='f')document.getElementById('fs').click()
+    else if(e.key.toLowerCase()==='p'){e.preventDefault();print()}
+  })
+  addEventListener('click',e=>{if(e.target.closest('#hud'))return;show(i+1)})
+  const h=parseInt((location.hash||'').replace('#',''),10)
+  show(isNaN(h)?0:h-1)
+</script>
+
+</body>
+</html>
